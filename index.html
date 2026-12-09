@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lancelin PEREZ — CV interactif · Étudiant BTS SIO SISR en alternance</title>
-  <meta name="description" content="CV interactif de Lancelin PEREZ, étudiant en BTS SIO option SISR en alternance : explorez une plage tropicale et cliquez sur les objets pour découvrir son parcours, ses compétences et ses projets.">
+  <meta name="description" content="CV interactif de Lancelin PEREZ, étudiant en BTS SIO option SISR (systèmes et réseaux) en alternance. Explorez une plage tropicale et cliquez sur les objets pour découvrir son parcours, ses expériences, ses compétences et ses qualités.">
   <meta name="theme-color" content="#1d3a17">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/style.css?v=3">
-  <script src="js/app.js?v=3" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=5">
+  <script src="js/app.js?v=5" defer></script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,7 +36,8 @@
       <div class="canopy" aria-hidden="true"></div>
       <!-- Titre -->
       <div class="welcome">
-        <h1>Bienvenue sur mon CV&nbsp;!<span class="h1-sub">Lancelin PEREZ · Étudiant en BTS SIO option SISR</span></h1>
+        <p class="welcome-title">Bienvenue sur mon CV&nbsp;!</p>
+        <h1>Lancelin PEREZ · Étudiant BTS SIO SISR</h1>
         <p class="welcome-text">Explorez la plage et cliquez sur les objets pour découvrir mon parcours.</p>
       </div>
     </div>
@@ -161,9 +162,9 @@
             </a>
           </li>
 
-          <!-- 5. Serviette → Projets -->
+          <!-- 5. Serviette → Langues -->
           <li class="o o-towel">
-            <a class="obj" href="#projets" data-panel="projets">
+            <a class="obj" href="#langues" data-panel="langues">
               <span class="obj-art">
                 <svg viewBox="0 0 90 150" aria-hidden="true">
                   <rect x="16" y="16" width="66" height="122" rx="5" fill="#7a5320" opacity=".2"/>
@@ -176,7 +177,7 @@
                   <g stroke="#1593a6" stroke-width="2.5" stroke-linecap="round"><path d="M14 10V3M24 10V3M34 10V3M44 10V3M54 10V3M64 10V3M14 132v7M24 132v7M34 132v7M44 132v7M54 132v7M64 132v7"/></g>
                 </svg>
               </span>
-              <span class="obj-label"><span class="obj-name">La serviette</span>Projets réalisés</span>
+              <span class="obj-label"><span class="obj-name">La serviette</span>Langues</span>
             </a>
           </li>
 
@@ -302,18 +303,12 @@
       <div class="panel-inner">
         <p class="eyebrow">À l'ombre du parasol…</p>
         <h2 id="t-apropos" tabindex="-1">À propos de moi</h2>
-        <p class="lead">Titulaire d'un bac général (spécialités NSI et Mathématiques), je suis en <strong>BTS SIO option SISR</strong> (solutions d'infrastructure, systèmes et réseaux) en alternance depuis septembre 2026. Je m'intéresse à l'administration des systèmes et des réseaux, et j'apprends en entreprise à mettre en pratique ce que je vois en cours.</p>
+        <p class="lead">Étudiant en <strong>BTS SIO option SISR</strong> en alternance depuis septembre 2026, titulaire d'un bac général NSI et Mathématiques. Je me forme à l'administration des systèmes et des réseaux, en cours comme en entreprise.</p>
         <ul class="stats">
           <li><span class="stat-value">BTS SIO</span><span class="stat-label">Option SISR</span></li>
-          <li><span class="stat-value">2 ans</span><span class="stat-label">chez Badges à gogo</span></li>
+          <li><span class="stat-value">Alternance</span><span class="stat-label">depuis septembre 2026</span></li>
           <li><span class="stat-value">NSI</span><span class="stat-label">et Maths au bac</span></li>
           <li><span class="stat-value">3</span><span class="stat-label">langues</span></li>
-        </ul>
-        <h3 class="sub-title">Langues</h3>
-        <ul class="langs">
-          <li><span class="lang-name">Français</span><span class="lang-level">Langue maternelle</span><span class="bar" aria-hidden="true"><span style="width:100%"></span></span></li>
-          <li><span class="lang-name">Anglais</span><span class="lang-level">Niveau scolaire</span><span class="bar" aria-hidden="true"><span style="width:50%"></span></span></li>
-          <li><span class="lang-name">Espagnol</span><span class="lang-level">Niveau scolaire</span><span class="bar" aria-hidden="true"><span style="width:40%"></span></span></li>
         </ul>
       </div>
     </section>
@@ -329,16 +324,6 @@
               <p class="card-meta"><time datetime="2026-09">Depuis septembre 2026</time> · Alternance</p>
               <h3>Alternant — BTS SIO SISR</h3>
               <p>Réalisation de tâches liées à l'infrastructure, aux systèmes et aux réseaux, en lien avec ma formation.</p>
-            </article>
-          </li>
-          <li>
-            <article class="card">
-              <p class="card-meta"><time datetime="2023">2023</time> – <time datetime="2025">2025</time> · Emploi</p>
-              <h3>Badges à gogo</h3>
-              <ul class="ticks">
-                <li>Réalisation de maquettes graphiques pour des badges personnalisés</li>
-                <li>Découpe et pressage des badges, du fichier client au produit fini</li>
-              </ul>
             </article>
           </li>
           <li>
@@ -404,29 +389,16 @@
       </div>
     </section>
 
-    <!-- ✏️ Serviette : Projets réalisés -->
-    <section id="projets" class="panel" aria-labelledby="t-projets">
+    <!-- ✏️ Serviette : Langues -->
+    <section id="langues" class="panel" aria-labelledby="t-langues">
       <div class="panel-inner">
-        <p class="eyebrow">Étalés sur la serviette…</p>
-        <h2 id="t-projets" tabindex="-1">Projets réalisés</h2>
-        <div class="grid-3">
-          <article class="card">
-            <p class="card-meta">HTML · CSS · JavaScript</p>
-            <h3>Ce CV interactif</h3>
-            <p>Site statique responsive publié avec GitHub Pages, validé W3C et optimisé pour PageSpeed.</p>
-            <p><a href="https://github.com/lancelinperez/page_cv">Voir le code du CV sur GitHub</a></p>
-          </article>
-          <article class="card">
-            <p class="card-meta">BTS SIO · Présentation</p>
-            <h3>Le protocole HTTP</h3>
-            <p>Présentation de 5 minutes expliquant les échanges entre navigateur et serveur (requête, réponse), réalisée en Markdown avec Marp.</p>
-          </article>
-          <article class="card">
-            <p class="card-meta">Badges à gogo · Graphisme</p>
-            <h3>Maquettes de badges</h3>
-            <p>Conception de visuels de badges personnalisés à partir des demandes des clients, jusqu'à la fabrication.</p>
-          </article>
-        </div>
+        <p class="eyebrow">Brodé sur la serviette…</p>
+        <h2 id="t-langues" tabindex="-1">Langues</h2>
+        <ul class="langs">
+          <li><span class="lang-name">Français</span><span class="lang-level">Langue maternelle</span><span class="bar" aria-hidden="true"><span style="width:100%"></span></span></li>
+          <li><span class="lang-name">Anglais</span><span class="lang-level">Niveau scolaire</span><span class="bar" aria-hidden="true"><span style="width:50%"></span></span></li>
+          <li><span class="lang-name">Espagnol</span><span class="lang-level">Niveau scolaire</span><span class="bar" aria-hidden="true"><span style="width:40%"></span></span></li>
+        </ul>
       </div>
     </section>
 
@@ -437,7 +409,7 @@
         <h2 id="t-interets" tabindex="-1">Centres d'intérêt</h2>
         <ul class="interests">
           <li><strong>Informatique et réseaux</strong> Comprendre comment fonctionnent les ordinateurs, les serveurs et Internet.</li>
-          <li><strong>Graphisme</strong> Création visuelle, héritée de mon expérience chez Badges à gogo.</li>
+          <li><strong>Graphisme</strong> Création visuelle et mise en page.</li>
           <li><strong>Nouvelles technologies</strong> Tester de nouveaux outils et suivre l'actualité tech.</li>
         </ul>
       </div>
@@ -466,8 +438,8 @@
         <p class="eyebrow">Vu à travers les lunettes…</p>
         <h2 id="t-qualites" tabindex="-1">Qualités personnelles</h2>
         <ul class="qualities">
-          <li><strong>Rigueur</strong> Travail soigné, du fichier client au produit fini.</li>
-          <li><strong>Sens du service</strong> À l'écoute des besoins des clients et des utilisateurs.</li>
+          <li><strong>Rigueur</strong> Travail soigné et méthodique.</li>
+          <li><strong>Sens du service</strong> À l'écoute des besoins des utilisateurs.</li>
           <li><strong>Esprit d'équipe</strong> À l'aise pour collaborer en entreprise comme en cours.</li>
           <li><strong>Créativité</strong> Goût pour le graphisme et les solutions originales.</li>
         </ul>

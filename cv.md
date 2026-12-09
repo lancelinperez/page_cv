@@ -4,24 +4,13 @@
 
 ## À propos de moi
 
-Titulaire d'un bac général (spécialités NSI et Mathématiques), je suis en BTS SIO option SISR (solutions d'infrastructure, systèmes et réseaux) en alternance depuis septembre 2026. Je m'intéresse à l'administration des systèmes et des réseaux.
-
-### Langues
-
-- Français : langue maternelle
-- Anglais : niveau scolaire
-- Espagnol : niveau scolaire
+Étudiant en BTS SIO option SISR en alternance depuis septembre 2026, titulaire d'un bac général NSI et Mathématiques. Je me forme à l'administration des systèmes et des réseaux, en cours comme en entreprise.
 
 ## Expériences professionnelles
 
 ### Alternant — BTS SIO SISR
 *Depuis septembre 2026*
 - Réalisation de tâches liées à l'infrastructure, aux systèmes et aux réseaux
-
-### Badges à gogo
-*2023 – 2025*
-- Réalisation de maquettes graphiques pour des badges personnalisés
-- Découpe et pressage des badges, du fichier client au produit fini
 
 ### Renault
 *Stage de seconde*
@@ -43,11 +32,11 @@ Titulaire d'un bac général (spécialités NSI et Mathématiques), je suis en B
 - **BTS SIO**, option SISR — en alternance depuis septembre 2026
 - **Baccalauréat général** — spécialités NSI et Mathématiques
 
-## Projets réalisés
+## Langues
 
-- **Ce CV interactif** — HTML, CSS, JavaScript, publié avec GitHub Pages
-- **Présentation « Le protocole HTTP »** — 5 minutes, réalisée en Markdown avec Marp
-- **Maquettes de badges** — visuels personnalisés pour Badges à gogo
+- Français : langue maternelle
+- Anglais : niveau scolaire
+- Espagnol : niveau scolaire
 
 ## Centres d'intérêt
 

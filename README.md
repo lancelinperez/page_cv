@@ -4,11 +4,11 @@ CV web statique publié avec GitHub Pages, sous la forme d'une **plage tropicale
 
 | Objet | Section |
 |---|---|
-| Parasol | À propos de moi (et langues) |
+| Parasol | À propos de moi |
 | Palmier | Expériences professionnelles |
 | Ballon de plage | Compétences techniques |
 | Crème solaire | Formations et diplômes |
-| Serviette | Projets réalisés |
+| Serviette | Langues |
 | Glacière | Centres d'intérêt |
 | Coquillage | Coordonnées et réseaux |
 | Lunettes de soleil | Qualités personnelles |
@@ -52,17 +52,22 @@ Tout le texte est dans `index.html`, dans les balises `<section class="panel">` 
 
 ## Auto-évaluation
 
-> W3C : tests réalisés le 09/12/2026 en envoyant les fichiers aux validateurs (avant publication). PageSpeed et Outiref : à compléter après publication.
+Tests réalisés le 09/12/2026 sur https://lancelinperez.github.io/page_cv/ (site en ligne).
 
 | Outil | Résultat |
 |---|---|
 | W3C Validator (HTML) | **0 erreur, 0 avertissement** (3 avertissements corrigés : `--` dans des commentaires HTML) |
 | W3C Validator (CSS, CSS3 + SVG) | **Valide, 0 erreur** · 13 avertissements non bloquants : 12 « variables CSS non vérifiées statiquement » (normal avec les variables) et 1 sur `system-ui` (police système standard, signalée à tort) · 3 avertissements corrigés : préfixes `-webkit-` supprimés |
-| Outiref (titres) | H1 unique · hiérarchie H1 → H2 → H3 (à confirmer sur outiref.fr) |
-| PageSpeed mobile — Performance | … / 100 |
-| PageSpeed mobile — Accessibilité | … / 100 |
-| PageSpeed mobile — Bonnes pratiques | … / 100 |
-| PageSpeed mobile — SEO | … / 100 |
+| Outiref (titres) | **H1 unique**, hiérarchie **H1 → H2 → H3 sans saut** (8 sections en H2, détails en H3) · Title « bonne longueur » (578 px, non coupé par Google) · H1 raccourci à 6 mots descriptifs suite au conseil d'Outiref (5 à 7 mots) · Meta description allongée à plus de 200 caractères · Seule remarque restante : le tiret bas de l'URL page_cv, nom imposé par le sujet |
+| PageSpeed mobile — Performance | **100 / 100** |
+| PageSpeed mobile — Accessibilité | **100 / 100** |
+| PageSpeed mobile — Bonnes pratiques | **100 / 100** |
+| PageSpeed mobile — SEO | **100 / 100** |
+| PageSpeed ordinateur | **100 / 100** dans les 4 catégories |
+
+Mesures PageSpeed mobile (Moto G Power émulé, 4G lente, Lighthouse 13.7) : FCP 0,9 s · LCP 0,9 s · TBT 0 ms · CLS 0 · Speed Index 1,0 s. Ordinateur : FCP 0,3 s · LCP 0,3 s · TBT 0 ms · CLS 0 · Speed Index 0,4 s.
+
+**Analyse :** les scores maximaux viennent de l'absence d'image bitmap (décor en SVG et filtres générés par le navigateur), d'aucune police web ni bibliothèque, d'un seul script en `defer`, et d'animations limitées à `transform`/`opacity` (CLS 0). Le seul diagnostic PageSpeed restant (« animation non composée » sur le crabe, sans effet sur le score) a été corrigé. Par rapport à la V2 (Speed Index 2,2 s), le Speed Index mobile passe à 1,0 s car il n'y a plus d'animation d'apparition du contenu.
 
 ### Améliorations entre la V1 et la version finale
 
@@ -83,7 +88,9 @@ Tout le texte est dans `index.html`, dans les balises `<section class="panel">` 
 - Abandon du mini-jeu : le CV s'explore librement et reste lisible en un clic (« Voir tout le CV »), plus rapide à parcourir pour un recruteur.
 - Nouveau concept : plage tropicale vue de dessus (forêt, sable, écume, mer), 8 objets illustrés en SVG, chacun lié à une section du CV.
 - Textures naturelles générées par des filtres SVG (aucune image à télécharger).
-- Ajout des sections Projets, Centres d'intérêt et Qualités.
+- Ajout des sections Centres d'intérêt et Qualités ; Langues dans une fenêtre dédiée (la serviette).
 - Fenêtres accessibles (`role="dialog"`, Échap, focus gardé puis rendu à l'objet).
 - Validation W3C : suppression des `--` dans les commentaires HTML et des préfixes CSS `-webkit-` inutiles.
 - Numéro de version sur le CSS et le JS pour éviter l'affichage de l'ancienne version en cache.
+- Après publication (conseils Outiref et PageSpeed) : H1 plus descriptif (« Bienvenue sur mon CV ! » devient un titre visuel), meta description allongée, présentation raccourcie à 2 lignes, objets replacés pour que l'ordre visuel suive l'ordre de navigation au clavier (Tab), animation du crabe passée en `transform`.
+- Contenu recentré selon la consigne « 3 à 4 expériences/projets maximum » : 3 expériences conservées (alternance, Renault, mairie), retrait de Badges à gogo et des projets.

@@ -103,8 +103,8 @@ button { font: inherit; }
   background: rgba(255, 255, 255, 0.93);
   border-radius: 22px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
 }
-.welcome h1 { font-size: clamp(1.6rem, 5.5vw, 2.6rem); font-weight: 800; margin-bottom: 0.35rem; }
-.h1-sub { display: block; margin-top: 0.35rem; font-size: 1rem; font-weight: 700; color: var(--ocean); }
+.welcome-title { margin: 0 0 0.3rem; font-size: clamp(1.6rem, 5.5vw, 2.6rem); font-weight: 800; line-height: 1.2; color: var(--deep-sea); }
+.welcome h1 { margin: 0 0 0.35rem; font-size: 1.1rem; font-weight: 700; color: var(--ocean); }
 .welcome-text { margin: 0; color: var(--muted); }
 
 /* --- Le sable clair --- */
@@ -164,7 +164,7 @@ button { font: inherit; }
 
 /* --- Décor --- */
 .decor > * { position: absolute; pointer-events: none; }
-.d-transat { display: none; width: min(7vw, 6vh, 44px); height: auto; left: 77%; top: 60%; transform: rotate(-14deg); filter: drop-shadow(6px 8px 0 rgba(122, 83, 32, 0.22)); }
+.d-transat { display: none; width: min(7vw, 6vh, 44px); height: auto; left: 94%; top: 22%; transform: rotate(-14deg); filter: drop-shadow(6px 8px 0 rgba(122, 83, 32, 0.22)); }
 .d-star { width: 26px; height: 26px; }
 .st1 { left: 6%; top: 94%; transform: rotate(14deg); }
 .st2 { left: 90%; top: 97%; }
@@ -173,8 +173,8 @@ button { font: inherit; }
 .sh2 { left: 84%; top: 45%; }
 .sh3 { left: 12%; top: 46%; }
 .d-steps { display: none; width: 40px; height: 140px; left: 5%; top: 58%; transform: rotate(-24deg); }
-.d-crab { width: 40px; height: 27px; bottom: 52px; left: 0; animation: crab 30s ease-in-out infinite alternate; }
-@keyframes crab { 0% { left: 2%; } 100% { left: 88%; } }
+.d-crab { width: 40px; height: 27px; bottom: 52px; left: 2%; animation: crab 30s ease-in-out infinite alternate; }
+@keyframes crab { to { transform: translateX(84vw); } }
 
 /* ===== 3. Objets interactifs ===== */
 .objects ul { list-style: none; margin: 0; padding: 0; }
@@ -237,27 +237,27 @@ button { font: inherit; }
 @keyframes glint { 0%, 70%, 100% { opacity: 0.2; } 80% { opacity: 1; } }
 
 /* --- Placement : écran en hauteur (mobile, tablette portrait) --- */
-.o-cooler  { --x: 25%; --y: 12%; --w: 26; --r: 5deg; }
-.o-glasses { --x: 73%; --y: 12%; --w: 26; --r: 10deg; }
-.o-parasol { --x: 27%; --y: 30%; --w: 33; }
-.o-ball    { --x: 74%; --y: 30%; --w: 22; }
-.o-towel   { --x: 25%; --y: 56%; --w: 18; --r: -8deg; }
-.o-palm    { --x: 74%; --y: 56%; --w: 38; }
-.o-cream   { --x: 25%; --y: 81%; --w: 14; --r: -28deg; }
-.o-shell   { --x: 73%; --y: 79%; --w: 17; --r: -12deg; }
+.o-parasol { --x: 27%; --y: 13%; --w: 33; }
+.o-palm    { --x: 73%; --y: 13%; --w: 38; }
+.o-ball    { --x: 27%; --y: 37%; --w: 22; }
+.o-cream   { --x: 73%; --y: 37%; --w: 14; --r: -28deg; }
+.o-towel   { --x: 27%; --y: 60%; --w: 18; --r: -8deg; }
+.o-cooler  { --x: 73%; --y: 60%; --w: 26; --r: 5deg; }
+.o-shell   { --x: 27%; --y: 83%; --w: 17; --r: -12deg; }
+.o-glasses { --x: 73%; --y: 83%; --w: 26; --r: 10deg; }
 
 /* --- Placement : écran en largeur (ordinateur, tablette paysage) --- */
 @media (orientation: landscape) and (min-width: 700px) {
   :root { --u: min(1vw, 0.85vh, 6.2px); }
   .sand { min-height: 470px; }
-  .o-parasol { --x: 15%; --y: 40%; --w: 30; }
-  .o-towel   { --x: 27%; --y: 64%; --w: 15; --r: -12deg; }
-  .o-glasses { --x: 33%; --y: 26%; --w: 17; --r: 14deg; }
-  .o-cream   { --x: 41%; --y: 70%; --w: 11; --r: -30deg; }
-  .o-ball    { --x: 52%; --y: 40%; --w: 17; }
-  .o-shell   { --x: 56%; --y: 75%; --w: 12; --r: -10deg; }
-  .o-cooler  { --x: 67%; --y: 32%; --w: 20; --r: 6deg; }
-  .o-palm    { --x: 86%; --y: 48%; --w: 40; }
+  .o-parasol { --x: 9%;  --y: 38%; --w: 28; }
+  .o-palm    { --x: 24%; --y: 60%; --w: 34; }
+  .o-ball    { --x: 37%; --y: 32%; --w: 17; }
+  .o-cream   { --x: 48%; --y: 66%; --w: 11; --r: -30deg; }
+  .o-towel   { --x: 58%; --y: 32%; --w: 15; --r: -12deg; }
+  .o-cooler  { --x: 68%; --y: 66%; --w: 20; --r: 6deg; }
+  .o-shell   { --x: 79%; --y: 32%; --w: 12; --r: -10deg; }
+  .o-glasses { --x: 90%; --y: 64%; --w: 17; --r: 14deg; }
   .d-transat { display: block; }
   .d-steps { display: block; }
   .sh2 { left: 75%; top: 86%; }
