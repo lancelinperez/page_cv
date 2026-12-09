@@ -1,6 +1,19 @@
-# page_cv — CV en ligne de Lancelin PEREZ
+# page_cv — CV interactif de Lancelin PEREZ
 
-CV statique et responsive, publié avec GitHub Pages. Pour découvrir le CV, on peut jouer à un mini-jeu de hacking (« Opération Dossier Secret ») ou y accéder directement.
+CV web statique publié avec GitHub Pages, sous la forme d'une **plage tropicale vue de dessus**. Chaque objet de la plage est cliquable et ouvre une partie du CV dans une fenêtre :
+
+| Objet | Section |
+|---|---|
+| Parasol | À propos de moi (et langues) |
+| Palmier | Expériences professionnelles |
+| Ballon de plage | Compétences techniques |
+| Crème solaire | Formations et diplômes |
+| Serviette | Projets réalisés |
+| Glacière | Centres d'intérêt |
+| Coquillage | Coordonnées et réseaux |
+| Lunettes de soleil | Qualités personnelles |
+
+Le bouton « Voir tout le CV » affiche toutes les sections d'un coup (pratique pour un recruteur pressé ou pour imprimer).
 
 - **Site :** https://lancelinperez.github.io/page_cv/
 - **Dépôt :** https://github.com/lancelinperez/page_cv
@@ -8,12 +21,16 @@ CV statique et responsive, publié avec GitHub Pages. Pour découvrir le CV, on 
 ## Structure
 
 ```
-index.html      page unique (HTML sémantique)
-css/style.css   styles (mobile d'abord, polices système)
-js/app.js       mini-jeu (chargé avec defer, sans bibliothèque)
-img/            favicon SVG (aucune photo lourde)
+index.html      la plage + le contenu du CV (à modifier ici)
+css/style.css   styles commentés par parties (mobile d'abord, polices système)
+js/app.js       fenêtres modales, progression, clavier (chargé avec defer)
+img/            favicon SVG
 cv.md           contenu du CV rédigé en Markdown
 ```
+
+## Personnaliser le CV
+
+Tout le texte est dans `index.html`, dans les balises `<section class="panel">` repérées par un commentaire `✏️`. L'`id` de chaque section correspond au lien de l'objet sur la plage (ex. le coquillage pointe vers `#contact`). Les illustrations sont en SVG directement dans la page : aucune image à charger.
 
 ## Publication (GitHub Pages)
 
@@ -23,33 +40,33 @@ cv.md           contenu du CV rédigé en Markdown
 
 ## Choix techniques
 
-- **Confidentialité :** aucun téléphone, adresse ni e-mail personnel. Le seul contact est le profil GitHub.
-- **SEO :** un seul `<h1>`, `<title>` et `<meta name="description">` renseignés, balises `header`, `nav`, `main`, `section`, `article`, `footer`, données structurées schema.org.
-- **Titres :** H1 (nom) → H2 (jeu et sections du CV) → H3 (expériences, formations, langues) → H4 (« Missions »), sans saut de niveau.
-- **Accessibilité :** lien d'évitement vers le CV, focus visible, jeu entièrement jouable au clavier (1 à 4, Espace, Entrée), journal du terminal annoncé aux lecteurs d'écran (`aria-live`), textes de liens explicites, contrastes élevés, police ≥ 16 px, respect de `prefers-reduced-motion`.
-- **Sans JavaScript :** le jeu est masqué et le CV s'affiche directement (`<noscript>`).
-- **Performances :** aucune image bitmap, aucune police web, aucune bibliothèque, script en `defer`.
-- **Impression :** une feuille d'impression n'imprime que le CV.
+- **Confidentialité :** aucun téléphone, adresse postale ni e-mail personnel. Le seul contact est le profil GitHub.
+- **SEO :** un seul `<h1>`, `<title>` et `<meta name="description">` descriptifs, balises `header`, `nav`, `main`, `section`, `article`, `footer`, ancres lisibles (`#experiences`, `#contact`…), données structurées schema.org. Tout le contenu du CV est dans le HTML, même s'il s'affiche dans des fenêtres.
+- **Titres :** H1 → H2 (une par section) → H3, sans saut de niveau.
+- **Fenêtres accessibles :** `role="dialog"` et `aria-modal`, focus placé sur le titre puis rendu à l'objet à la fermeture, fermeture par Échap, la croix ou un clic sur le fond, Tab qui reste dans la fenêtre, flèches ← → pour passer d'un objet à l'autre.
+- **Sans JavaScript :** les objets restent des liens et le CV s'affiche sous la plage.
+- **Responsive :** deux dispositions de la plage (écran en largeur / en hauteur), tailles calculées sur l'écran, aucun défilement horizontal.
+- **Accessibilité :** lien d'évitement, focus visible, texte ≥ 16 px, contrastes élevés, liens explicites, illustrations décoratives masquées (`aria-hidden`), curseur personnalisé désactivé sur écran tactile, respect de `prefers-reduced-motion`.
+- **Performances :** aucune bibliothèque, aucune police web, aucune image bitmap ; animations limitées à `transform` et `opacity`.
+- **Impression :** imprime le CV complet sans la plage.
 
 ## Auto-évaluation
 
-Tests réalisés le 18/11/2026 sur https://lancelinperez.github.io/page_cv/.
+> W3C : tests réalisés le 09/12/2026 en envoyant les fichiers aux validateurs (avant publication). PageSpeed et Outiref : à compléter après publication.
 
 | Outil | Résultat |
 |---|---|
-| W3C Validator (HTML) | 0 erreur, 0 avertissement |
-| W3C Validator (CSS) | 1 erreur trouvée (`font-smooth`, propriété non standard) → supprimée |
-| Outiref (titres) | H1 unique (nom) · hiérarchie H1 → H2 → H3 → H4 sans saut de niveau |
-| PageSpeed mobile — Performance | 100 / 100 |
-| PageSpeed mobile — Accessibilité | 100 / 100 |
-| PageSpeed mobile — Bonnes pratiques | 100 / 100 |
-| PageSpeed mobile — SEO | 100 / 100 |
-
-Mesures PageSpeed mobile (Moto G Power émulé, 4G lente) : FCP 0,8 s · LCP 0,8 s · TBT 0 ms · CLS 0 · Speed Index 2,2 s.
-
-**Analyse :** les très bons scores viennent de l'absence d'image bitmap, de police web et de bibliothèque, du script chargé en `defer`, et d'un HTML sémantique avec des contrastes vérifiés. Le Speed Index (2,2 s) s'explique par les animations d'apparition du titre et du terminal.
+| W3C Validator (HTML) | **0 erreur, 0 avertissement** (3 avertissements corrigés : `--` dans des commentaires HTML) |
+| W3C Validator (CSS, CSS3 + SVG) | **Valide, 0 erreur** · 13 avertissements non bloquants : 12 « variables CSS non vérifiées statiquement » (normal avec les variables) et 1 sur `system-ui` (police système standard, signalée à tort) · 3 avertissements corrigés : préfixes `-webkit-` supprimés |
+| Outiref (titres) | H1 unique · hiérarchie H1 → H2 → H3 (à confirmer sur outiref.fr) |
+| PageSpeed mobile — Performance | … / 100 |
+| PageSpeed mobile — Accessibilité | … / 100 |
+| PageSpeed mobile — Bonnes pratiques | … / 100 |
+| PageSpeed mobile — SEO | … / 100 |
 
 ### Améliorations entre la V1 et la version finale
+
+**V1 → V2 (mini-jeu « Opération Dossier Secret », publiée le 18/11/2026)**
 
 - Suppression des données personnelles (e-mail, téléphone, adresse) : contact par GitHub uniquement.
 - Suppression d'une image manquante (`img/bain.jpg`) qui provoquait une erreur 404.
@@ -58,5 +75,15 @@ Mesures PageSpeed mobile (Moto G Power émulé, 4G lente) : FCP 0,8 s · LCP 0,8
 - Correction d'un défaut de contraste : le texte du CV était vert clair sur fond crème.
 - Ajout d'une navigation (`<nav>`) et d'un lien d'évitement.
 - CSS réécrit « mobile d'abord », sans code mort, avec des tailles de texte ≥ 16 px.
-- Nouveau design (terminal néon + dossier « déclassifié ») et mini-jeu en 5 épreuves avec score, combos, vies et rang final.
-- Itérations après publication : style pixel art, épreuve de timing rendue plus facile, réponses à position fixe, numéro de version sur le CSS et le JS pour éviter l'ancien cache, suppression de la propriété CSS non standard signalée par le W3C.
+- Design terminal néon et mini-jeu en 5 épreuves ; suppression de la propriété CSS non standard `font-smooth` signalée par le W3C.
+- Résultats V2 : W3C HTML 0 erreur, PageSpeed mobile 100/100 dans les 4 catégories.
+
+**V2 → version finale (plage interactive)**
+
+- Abandon du mini-jeu : le CV s'explore librement et reste lisible en un clic (« Voir tout le CV »), plus rapide à parcourir pour un recruteur.
+- Nouveau concept : plage tropicale vue de dessus (forêt, sable, écume, mer), 8 objets illustrés en SVG, chacun lié à une section du CV.
+- Textures naturelles générées par des filtres SVG (aucune image à télécharger).
+- Ajout des sections Projets, Centres d'intérêt et Qualités.
+- Fenêtres accessibles (`role="dialog"`, Échap, focus gardé puis rendu à l'objet).
+- Validation W3C : suppression des `--` dans les commentaires HTML et des préfixes CSS `-webkit-` inutiles.
+- Numéro de version sur le CSS et le JS pour éviter l'affichage de l'ancienne version en cache.

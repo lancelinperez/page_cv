@@ -1,162 +1,483 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lancelin PEREZ — CV BTS SIO SISR en alternance</title>
-<meta name="description" content="CV de Lancelin Perez, étudiant en BTS SIO option SISR en alternance depuis septembre 2026 : formation, expériences, langues et profil GitHub, à découvrir via un mini-jeu de hacking.">
-<meta name="author" content="Lancelin PEREZ">
-<meta name="theme-color" content="#070b14">
-<meta property="og:type" content="profile">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="Lancelin PEREZ — CV BTS SIO SISR">
-<meta property="og:description" content="Opération Dossier Secret : pirate le serveur (pour de faux) et récupère le CV d'un étudiant en BTS SIO SISR.">
-<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="css/style.css?v=4">
-<noscript><style>#game,.js-only{display:none!important}#cv{display:block!important}.lvl i{width:var(--w)!important}</style></noscript>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Lancelin Perez","jobTitle":"Étudiant en BTS SIO option SISR (alternance)","knowsLanguage":["fr","en","es"],"sameAs":["https://github.com/lancelinperez"]}</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lancelin PEREZ — CV interactif · Étudiant BTS SIO SISR en alternance</title>
+  <meta name="description" content="CV interactif de Lancelin PEREZ, étudiant en BTS SIO option SISR en alternance : explorez une plage tropicale et cliquez sur les objets pour découvrir son parcours, ses compétences et ses projets.">
+  <meta name="theme-color" content="#1d3a17">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <script src="js/app.js?v=3" defer></script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Lancelin PEREZ",
+    "jobTitle": "Étudiant en BTS SIO option SISR en alternance",
+    "sameAs": ["https://github.com/lancelinperez"]
+  }
+  </script>
 </head>
 <body>
-<a class="skip" href="#cv">Aller directement au CV</a>
+  <a class="skip-link" href="#apropos">Aller directement au CV</a>
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3.5"/></filter></svg>
+  <button type="button" class="btn-all" id="btnAll" aria-pressed="false" hidden>Voir tout le CV</button>
 
-<header class="site">
- <p class="kicker" aria-hidden="true">&gt; profil_agent.log</p>
- <h1>Lancelin PEREZ</h1>
- <p class="role">Étudiant en BTS SIO option SISR · en alternance</p>
- <nav aria-label="Navigation principale">
-  <ul>
-   <li class="js-only"><a href="#game">🎮 Mission</a></li>
-   <li><a href="#cv">📁 Mon CV</a></li>
-   <li><a href="#contact">📡 Contact</a></li>
-  </ul>
- </nav>
-</header>
+  <!-- =====================================================================
+       LA PLAGE (vue de dessus)
+       Chaque objet est un lien vers une section du CV (plus bas dans la page).
+       Avec JavaScript, la section s'ouvre dans une fenêtre modale.
+       ===================================================================== -->
+  <header class="beach" id="plage">
 
-<main>
-<section id="game" aria-labelledby="game-t">
- <div class="console">
-  <div class="console-bar" aria-hidden="true"><i></i><i></i><i></i><span>root@operation-dossier:~</span></div>
-  <div class="screen">
-   <h2 id="game-t" class="glitch" data-text="Opération Dossier Secret">Opération Dossier Secret</h2>
-
-   <div class="hud" id="hud" hidden>
-    <p><span>Score</span> <b id="score">0</b></p>
-    <p><span>Combo</span> <b id="combo">×1</b></p>
-    <p><span>Vies</span> <b id="lives">♥♥♥</b></p>
-    <p><span>Temps</span> <b id="time">0:00</b></p>
-   </div>
-
-   <ol class="steps" id="steps" hidden>
-    <li><span class="n">1</span> <span class="nm">Infiltration</span></li>
-    <li><span class="n">2</span> <span class="nm">Mot de passe</span></li>
-    <li><span class="n">3</span> <span class="nm">Pare-feu</span></li>
-    <li><span class="n">4</span> <span class="nm">Alarme</span></li>
-    <li><span class="n">5</span> <span class="nm">Extraction</span></li>
-   </ol>
-
-   <div class="log" id="log" aria-live="polite"></div>
-
-   <div class="stage" id="stage">
-    <p class="lead">Un fichier classé <strong>CV_TOP_SECRET</strong> dort sur un serveur ultra-protégé. Infiltre-toi, cracke le mot de passe, trompe le pare-feu, coupe l'alarme et extrais le dossier.</p>
-    <ul class="brief">
-     <li>5 épreuves, environ 2 minutes</li>
-     <li>3 vies : chaque erreur laisse une trace</li>
-     <li>Combos, bonus de temps et rang final S, A, B ou C</li>
-     <li>Jouable à la souris, au doigt ou au clavier (1 à 4, Espace)</li>
-    </ul>
-    <p class="best" id="best" hidden></p>
-    <div class="row">
-     <button class="btn primary big" type="button" id="start">▶ Lancer la mission</button>
-     <a class="btn ghost" href="#cv">Passer : voir le CV</a>
+    <!-- La forêt (en haut, comme sur une photo aérienne) -->
+    <div class="forest">
+      <div class="canopy" aria-hidden="true"></div>
+      <!-- Titre -->
+      <div class="welcome">
+        <h1>Bienvenue sur mon CV&nbsp;!<span class="h1-sub">Lancelin PEREZ · Étudiant en BTS SIO option SISR</span></h1>
+        <p class="welcome-text">Explorez la plage et cliquez sur les objets pour découvrir mon parcours.</p>
+      </div>
     </div>
-   </div>
-  </div>
- </div>
-</section>
 
-<div id="jail" class="overlay" role="alertdialog" aria-modal="true" aria-labelledby="jail-t" aria-describedby="jail-d" hidden>
- <svg viewBox="0 0 20 22" shape-rendering="crispEdges" role="img" aria-label="Le hacker en pixel art derrière les barreaux d'une prison">
-  <rect width="20" height="22" fill="#181b33"/>
-  <rect x="4" y="16" width="12" height="6" fill="#ff8a1f"/><rect x="3" y="18" width="1" height="4" fill="#ff8a1f"/><rect x="16" y="18" width="1" height="4" fill="#ff8a1f"/>
-  <rect x="8" y="17" width="4" height="1" fill="#1b1a24"/><rect x="8" y="19" width="4" height="1" fill="#1b1a24"/>
-  <rect x="6" y="5" width="8" height="10" fill="#ffd9b0"/><rect x="5" y="6" width="10" height="8" fill="#ffd9b0"/>
-  <rect x="6" y="3" width="8" height="2" fill="#2a2f55"/><rect x="5" y="4" width="10" height="2" fill="#2a2f55"/><rect x="5" y="6" width="1" height="2" fill="#2a2f55"/><rect x="14" y="6" width="1" height="2" fill="#2a2f55"/>
-  <rect x="7" y="8" width="2" height="2" fill="#fff"/><rect x="11" y="8" width="2" height="2" fill="#fff"/>
-  <rect x="8" y="9" width="1" height="1" fill="#1b1a24"/><rect x="12" y="9" width="1" height="1" fill="#1b1a24"/>
-  <rect x="8" y="12" width="4" height="1" fill="#1b1a24"/><rect x="7" y="13" width="1" height="1" fill="#1b1a24"/><rect x="12" y="13" width="1" height="1" fill="#1b1a24"/>
-  <rect x="13" y="10" width="1" height="2" fill="#3ee8ff"/>
-  <g fill="#b4bbe0"><rect x="1" width="1" height="22"/><rect x="5" width="1" height="22"/><rect x="9.5" width="1" height="22"/><rect x="14" width="1" height="22"/><rect x="18" width="1" height="22"/></g>
-  <rect y="0" width="20" height="1" fill="#b4bbe0"/>
- </svg>
- <p class="overlay-t" id="jail-t">Repéré : arrêté !</p>
- <p id="jail-d">Trop de traces laissées sur le serveur. Score final : <b id="jail-score">0</b> pts.</p>
- <div class="row"><button class="btn primary" type="button" id="retry">↻ Retenter la mission</button><button class="btn ghost" type="button" id="cvjail">Voir le CV quand même</button></div>
-</div>
+    <!-- Le sable -->
+    <div class="sand">
 
-<article id="cv" aria-label="Curriculum vitae de Lancelin Perez" tabindex="-1">
- <div class="dossier">
-  <p class="folder-tab" aria-hidden="true">Dossier n° SIO-2026</p>
-  <p class="stamp" aria-hidden="true">Déclassifié</p>
+      <!-- Décor non cliquable -->
+      <div class="decor" aria-hidden="true">
+        <!-- transat -->
+        <svg class="d-transat" viewBox="0 0 70 140">
+          <rect x="4" y="4" width="62" height="132" rx="8" fill="#a8713f"/>
+          <rect x="10" y="10" width="50" height="120" rx="4" fill="#fff"/>
+          <g fill="#1fb5c9"><rect x="10" y="26" width="50" height="12"/><rect x="10" y="50" width="50" height="12"/><rect x="10" y="74" width="50" height="12"/><rect x="10" y="98" width="50" height="12"/></g>
+          <rect x="16" y="12" width="38" height="14" rx="6" fill="#ffd23f"/>
+          <path d="M10 44h50" stroke="#8a5a32" stroke-width="3"/>
+        </svg>
+        <!-- étoiles de mer et petits coquillages -->
+        <svg class="d-star st1" viewBox="-12 -12 24 24"><path d="M0-11 3-3 11-3 4 2 7 10 0 5-7 10-4 2-11-3-3-3Z" fill="#ff9a3c" stroke="#e5761c" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <svg class="d-star st2" viewBox="-12 -12 24 24"><path d="M0-11 3-3 11-3 4 2 7 10 0 5-7 10-4 2-11-3-3-3Z" fill="#f2637e" stroke="#d24563" stroke-width="1.2" stroke-linejoin="round"/></svg>
+        <svg class="d-shell sh1" viewBox="-10 -10 20 20"><circle r="8" fill="#fff1e0"/><path d="M0 0a2 2 0 0 1 3 1 4 4 0 0 1-5 3 6 6 0 0 1-3-8 8 8 0 0 1 11-1" fill="none" stroke="#d9a77a" stroke-width="1.5"/></svg>
+        <svg class="d-shell sh2" viewBox="-10 -10 20 20"><circle r="8" fill="#ffe1e8"/><path d="M0 0a2 2 0 0 1 3 1 4 4 0 0 1-5 3 6 6 0 0 1-3-8 8 8 0 0 1 11-1" fill="none" stroke="#e39aa8" stroke-width="1.5"/></svg>
+        <svg class="d-shell sh3" viewBox="-10 -10 20 20"><circle r="8" fill="#fff1e0"/><path d="M0 0a2 2 0 0 1 3 1 4 4 0 0 1-5 3 6 6 0 0 1-3-8 8 8 0 0 1 11-1" fill="none" stroke="#d9a77a" stroke-width="1.5"/></svg>
+        <!-- traces de pas -->
+        <svg class="d-steps" viewBox="0 0 60 200"><g fill="#d9b67a" opacity=".55"><ellipse cx="18" cy="190" rx="5" ry="8"/><ellipse cx="40" cy="165" rx="5" ry="8"/><ellipse cx="20" cy="138" rx="5" ry="8"/><ellipse cx="42" cy="112" rx="5" ry="8"/><ellipse cx="22" cy="86" rx="5" ry="8"/><ellipse cx="44" cy="60" rx="5" ry="8"/><ellipse cx="24" cy="34" rx="5" ry="8"/><ellipse cx="46" cy="8" rx="5" ry="8"/></g></svg>
+        <!-- petit crabe -->
+        <svg class="d-crab" viewBox="0 0 60 40"><g fill="#e2553a"><ellipse cx="30" cy="22" rx="15" ry="11"/><path d="M10 10a6 6 0 1 1 6 8l-4-3Zm40 0a6 6 0 1 0-6 8l4-3Z"/></g><g stroke="#e2553a" stroke-width="3" stroke-linecap="round"><path d="M16 26l-9 5M17 20l-11 0M44 26l9 5M43 20l11 0"/></g><circle cx="25" cy="14" r="3" fill="#fff"/><circle cx="35" cy="14" r="3" fill="#fff"/><circle cx="25" cy="14" r="1.5" fill="#1d3644"/><circle cx="35" cy="14" r="1.5" fill="#1d3644"/></svg>
+      </div>
 
-  <dl class="ident">
-   <div><dt>Agent</dt><dd>Lancelin PEREZ</dd></div>
-   <div><dt>Formation</dt><dd>BTS SIO, option SISR</dd></div>
-   <div><dt>Statut</dt><dd>En alternance depuis septembre 2026</dd></div>
-   <div><dt>Langues</dt><dd>Français, anglais, espagnol</dd></div>
-  </dl>
+      <!-- Objets interactifs -->
+      <nav class="objects" aria-label="Objets de la plage : sections du CV">
+        <ul>
+          <!-- 1. Parasol → À propos -->
+          <li class="o o-parasol">
+            <a class="obj" href="#apropos" data-panel="apropos">
+              <span class="obj-art">
+                <svg viewBox="-56 -56 112 112" aria-hidden="true">
+                  <defs><radialGradient id="g-shine" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>
+                  <circle cx="8" cy="10" r="46" fill="#7a5320" opacity=".22"/>
+                  <g class="spin">
+                    <path d="M0 0L46 0A46 46 0 0 1 32.5 32.5Z" fill="#ef6b4a"/>
+                    <path d="M0 0L32.5 32.5A46 46 0 0 1 0 46Z" fill="#fff6e0"/>
+                    <path d="M0 0L0 46A46 46 0 0 1-32.5 32.5Z" fill="#ef6b4a"/>
+                    <path d="M0 0L-32.5 32.5A46 46 0 0 1-46 0Z" fill="#fff6e0"/>
+                    <path d="M0 0L-46 0A46 46 0 0 1-32.5-32.5Z" fill="#ef6b4a"/>
+                    <path d="M0 0L-32.5-32.5A46 46 0 0 1 0-46Z" fill="#fff6e0"/>
+                    <path d="M0 0L0-46A46 46 0 0 1 32.5-32.5Z" fill="#ef6b4a"/>
+                    <path d="M0 0L32.5-32.5A46 46 0 0 1 46 0Z" fill="#fff6e0"/>
+                    <circle r="46" fill="none" stroke="#d24f30" stroke-width="2"/>
+                    <circle r="46" fill="url(#g-shine)"/>
+                    <circle r="6" fill="#8a5a32"/><circle r="2.5" fill="#c08850"/>
+                  </g>
+                </svg>
+              </span>
+              <span class="obj-label"><span class="obj-name">Le parasol</span>À propos de moi</span>
+            </a>
+          </li>
 
-  <section id="presentation"><h2>Présentation</h2>
-   <p>Titulaire d'un bac général (spécialités NSI et Mathématiques), je suis actuellement en <strong>BTS SIO option SISR</strong> (solutions d'infrastructure, systèmes et réseaux), en alternance depuis septembre 2026.</p>
-  </section>
+          <!-- 2. Palmier → Expériences -->
+          <li class="o o-palm">
+            <a class="obj" href="#experiences" data-panel="experiences">
+              <span class="obj-art">
+                <svg viewBox="-64 -64 128 128" aria-hidden="true">
+                  <defs><path id="leaf" d="M0 0C10-13 38-16 58-5 40 1 15 7 0 0Z"/></defs>
+                  <g transform="translate(9 11)" fill="#24501e" opacity=".22">
+                    <use href="#leaf"/><use href="#leaf" transform="rotate(51)"/><use href="#leaf" transform="rotate(103)"/><use href="#leaf" transform="rotate(154)"/><use href="#leaf" transform="rotate(206)"/><use href="#leaf" transform="rotate(257)"/><use href="#leaf" transform="rotate(309)"/>
+                  </g>
+                  <g class="sway">
+                    <g fill="#2f9e6b"><use href="#leaf"/><use href="#leaf" transform="rotate(103)"/><use href="#leaf" transform="rotate(206)"/><use href="#leaf" transform="rotate(309)"/></g>
+                    <g fill="#43b97c"><use href="#leaf" transform="rotate(51)"/><use href="#leaf" transform="rotate(154)"/><use href="#leaf" transform="rotate(257)"/></g>
+                    <g stroke="#1f7a50" stroke-width="1.5" fill="none" opacity=".7">
+                      <path d="M4 0 50-4"/><path d="M4 0 50-4" transform="rotate(51)"/><path d="M4 0 50-4" transform="rotate(103)"/><path d="M4 0 50-4" transform="rotate(154)"/><path d="M4 0 50-4" transform="rotate(206)"/><path d="M4 0 50-4" transform="rotate(257)"/><path d="M4 0 50-4" transform="rotate(309)"/>
+                    </g>
+                    <circle cx="-4" cy="-3" r="7" fill="#6b4423"/><circle cx="5" cy="-2" r="7" fill="#7d5130"/><circle cx="0" cy="6" r="7" fill="#5e3b1e"/>
+                    <circle cx="-6" cy="-5" r="2" fill="#a77a50"/>
+                  </g>
+                </svg>
+              </span>
+              <span class="obj-label"><span class="obj-name">Le palmier</span>Expériences</span>
+            </a>
+          </li>
 
-  <section id="experiences"><h2>Expériences professionnelles</h2>
-   <div class="cards">
-    <article class="card"><h3>Alternance — BTS SIO SISR</h3><p class="sub"><time datetime="2026-09">Depuis septembre 2026</time></p><h4>Missions</h4>
-     <ul><li>Réalisation de tâches en rapport avec mon BTS SIO SISR</li></ul></article>
-    <article class="card"><h3>Badges à gogo</h3><p class="sub"><time datetime="2023">2023</time> – <time datetime="2025">2025</time></p><h4>Missions</h4>
-     <ul><li>Réalisation de maquettes graphiques pour des badges personnalisés</li><li>Découpe et presse de badges</li></ul></article>
-    <article class="card"><h3>Renault</h3><p class="sub">Stage de seconde</p><h4>Missions</h4>
-     <ul><li>Découverte du monde de l'entreprise</li><li>Formation sur la sécurité au travail</li><li>Découverte de différents métiers</li></ul></article>
-    <article class="card"><h3>Mairie de Saint-Christo-en-Jarez</h3><p class="sub">Stage de 3ème</p><h4>Missions</h4>
-     <ul><li>Découverte du fonctionnement d'une mairie et de ses différents services</li></ul></article>
-   </div>
-  </section>
+          <!-- 3. Ballon de plage → Compétences techniques -->
+          <li class="o o-ball">
+            <a class="obj" href="#competences" data-panel="competences">
+              <span class="obj-art">
+                <svg viewBox="-50 -50 100 100" aria-hidden="true">
+                  <ellipse cx="8" cy="12" rx="38" ry="36" fill="#7a5320" opacity=".22"/>
+                  <g class="roll">
+                    <path d="M0 0L40 0A40 40 0 0 1 20 34.6Z" fill="#ef4b4b"/>
+                    <path d="M0 0L20 34.6A40 40 0 0 1-20 34.6Z" fill="#fff"/>
+                    <path d="M0 0L-20 34.6A40 40 0 0 1-40 0Z" fill="#1fa0d8"/>
+                    <path d="M0 0L-40 0A40 40 0 0 1-20-34.6Z" fill="#fff"/>
+                    <path d="M0 0L-20-34.6A40 40 0 0 1 20-34.6Z" fill="#ffd23f"/>
+                    <path d="M0 0L20-34.6A40 40 0 0 1 40 0Z" fill="#fff"/>
+                    <circle r="9" fill="#fff" stroke="#e6e6e6" stroke-width="1.5"/>
+                  </g>
+                  <ellipse cx="-14" cy="-17" rx="12" ry="7" fill="#fff" opacity=".45" transform="rotate(-30 -14 -17)"/>
+                </svg>
+              </span>
+              <span class="obj-label"><span class="obj-name">Le ballon</span>Compétences techniques</span>
+            </a>
+          </li>
 
-  <section id="formation"><h2>Formation</h2>
-   <div class="cards">
-    <article class="card"><h3>BTS SIO</h3><p class="sub">Option SISR</p><p>En alternance depuis septembre 2026</p></article>
-    <article class="card"><h3>Baccalauréat général</h3><p class="sub">Spécialités NSI et Mathématiques</p></article>
-   </div>
-  </section>
+          <!-- 4. Crème solaire → Formations -->
+          <li class="o o-cream">
+            <a class="obj" href="#formation" data-panel="formation">
+              <span class="obj-art">
+                <svg viewBox="0 0 70 120" aria-hidden="true">
+                  <rect x="18" y="26" width="42" height="86" rx="13" fill="#7a5320" opacity=".22"/>
+                  <rect x="20" y="6" width="22" height="22" rx="5" fill="#fff"/>
+                  <rect x="26" y="0" width="10" height="9" rx="3" fill="#e9e9e9"/>
+                  <rect x="11" y="22" width="40" height="86" rx="13" fill="#ff8f2e"/>
+                  <rect x="15" y="26" width="7" height="76" rx="3.5" fill="#fff" opacity=".35"/>
+                  <rect x="16" y="46" width="30" height="40" rx="7" fill="#fff6e0"/>
+                  <circle cx="31" cy="60" r="7" fill="#ffd23f"/>
+                  <g stroke="#ffb92e" stroke-width="2" stroke-linecap="round"><path d="M31 49v-2M31 73v-2M20 60h-2M44 60h-2M23 52l-1.5-1.5M40.5 69.5 39 68M23 68l-1.5 1.5M40.5 50.5 39 52"/></g>
+                  <rect x="21" y="76" width="20" height="5" rx="2.5" fill="#ff8f2e"/>
+                </svg>
+              </span>
+              <span class="obj-label"><span class="obj-name">La crème solaire</span>Formations</span>
+            </a>
+          </li>
 
-  <section id="langues"><h2>Langues</h2>
-   <div class="cards">
-    <div class="card"><h3>Français</h3><p class="sub">Langue maternelle</p><div class="lvl" aria-hidden="true"><i data-w="100" style="--w:100%"></i></div></div>
-    <div class="card"><h3>Anglais</h3><p class="sub">Niveau scolaire</p><div class="lvl" aria-hidden="true"><i data-w="50" style="--w:50%"></i></div></div>
-    <div class="card"><h3>Espagnol</h3><p class="sub">Niveau scolaire</p><div class="lvl" aria-hidden="true"><i data-w="50" style="--w:50%"></i></div></div>
-   </div>
-  </section>
+          <!-- 5. Serviette → Projets -->
+          <li class="o o-towel">
+            <a class="obj" href="#projets" data-panel="projets">
+              <span class="obj-art">
+                <svg viewBox="0 0 90 150" aria-hidden="true">
+                  <rect x="16" y="16" width="66" height="122" rx="5" fill="#7a5320" opacity=".2"/>
+                  <rect x="8" y="10" width="66" height="122" rx="5" fill="#1fb5c9"/>
+                  <g fill="#fff"><rect x="8" y="26" width="66" height="10"/><rect x="8" y="106" width="66" height="10"/></g>
+                  <g fill="#ffd23f"><rect x="8" y="42" width="66" height="6"/><rect x="8" y="94" width="66" height="6"/></g>
+                  <circle cx="41" cy="71" r="14" fill="#fff" opacity=".9"/>
+                  <path d="M33 71a8 8 0 0 1 16 0Z" fill="#ef6b4a"/>
+                  <path d="M41 63v16" stroke="#8a5a32" stroke-width="2"/>
+                  <g stroke="#1593a6" stroke-width="2.5" stroke-linecap="round"><path d="M14 10V3M24 10V3M34 10V3M44 10V3M54 10V3M64 10V3M14 132v7M24 132v7M34 132v7M44 132v7M54 132v7M64 132v7"/></g>
+                </svg>
+              </span>
+              <span class="obj-label"><span class="obj-name">La serviette</span>Projets réalisés</span>
+            </a>
+          </li>
 
-  <section id="contact"><h2>Contact</h2>
-   <div class="card contact"><h3>Me contacter</h3>
-    <p>Retrouvez mes projets et contactez-moi via GitHub :</p>
-    <address><a class="gh" href="https://github.com/lancelinperez">Voir mon profil GitHub</a></address>
-   </div>
-  </section>
+          <!-- 6. Glacière → Centres d'intérêt -->
+          <li class="o o-cooler">
+            <a class="obj" href="#interets" data-panel="interets">
+              <span class="obj-art">
+                <svg viewBox="0 0 120 90" aria-hidden="true">
+                  <rect x="14" y="14" width="100" height="72" rx="12" fill="#7a5320" opacity=".22"/>
+                  <rect x="6" y="6" width="100" height="72" rx="12" fill="#1f7fc0"/>
+                  <rect x="12" y="12" width="88" height="60" rx="9" fill="#2a9fd8"/>
+                  <rect x="12" y="12" width="88" height="10" rx="5" fill="#fff" opacity=".25"/>
+                  <rect x="22" y="36" width="68" height="12" rx="6" fill="#0c3b4f"/>
+                  <rect x="28" y="39" width="56" height="6" rx="3" fill="#1d5a74"/>
+                  <g stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".9" transform="translate(84 60)"><path d="M0-7v14M-6-3.5 6 3.5M-6 3.5 6-3.5"/></g>
+                  <rect x="2" y="30" width="6" height="22" rx="3" fill="#0c3b4f"/><rect x="104" y="30" width="6" height="22" rx="3" fill="#0c3b4f"/>
+                </svg>
+              </span>
+              <span class="obj-label"><span class="obj-name">La glacière</span>Centres d'intérêt</span>
+            </a>
+          </li>
 
-  <div class="row actions">
-   <button class="btn ink" type="button" id="print">🖨️ Imprimer / PDF</button>
-   <button class="btn ink-ghost js-only" type="button" id="replay">↻ Rejouer la mission</button>
-  </div>
- </div>
-</article>
-</main>
+          <!-- 7. Coquillage → Contact -->
+          <li class="o o-shell">
+            <a class="obj" href="#contact" data-panel="contact">
+              <span class="obj-art">
+                <svg viewBox="-50 -50 100 100" aria-hidden="true">
+                  <defs><linearGradient id="g-shell" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#ff8a7a"/><stop offset="1" stop-color="#ffc6b8"/></linearGradient></defs>
+                  <path d="M6 44-30-6Q-34-34 6-40Q46-34 42-6Z" fill="#7a5320" opacity=".2"/>
+                  <path d="M-10 30h20l-4 12h-12Z" fill="#f2a08f"/>
+                  <path d="M0 34-38-8C-40-12-38-16-34-16-36-22-32-26-27-24-28-31-23-34-18-31-17-38-11-40-6-35-4-42 4-42 6-35 11-40 17-38 18-31 23-34 28-31 27-24 32-26 36-22 34-16 38-16 40-12 38-8Z" fill="url(#g-shell)" stroke="#e8705f" stroke-width="1.5" stroke-linejoin="round"/>
+                  <g stroke="#e8705f" stroke-width="1.6" fill="none" opacity=".8"><path d="M0 34-30-14M0 34-21-27M0 34-12-36M0 34 0-38M0 34 12-36M0 34 21-27M0 34 30-14"/></g>
+                  <ellipse cx="-8" cy="-18" rx="6" ry="3" fill="#fff" opacity=".5" transform="rotate(-25 -8 -18)"/>
+                </svg>
+              </span>
+              <span class="obj-label"><span class="obj-name">Le coquillage</span>Coordonnées</span>
+            </a>
+          </li>
 
-<footer class="site-foot">
- <p><strong>CV de Lancelin PEREZ</strong> — BTS SIO SISR</p>
- <p>Toutes les actions de « hacking » du jeu sont fictives et simulées dans le navigateur.</p>
-</footer>
+          <!-- 8. Lunettes de soleil → Qualités -->
+          <li class="o o-glasses">
+            <a class="obj" href="#qualites" data-panel="qualites">
+              <span class="obj-art">
+                <svg viewBox="0 0 130 60" aria-hidden="true">
+                  <defs><linearGradient id="g-lens" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5d73"/><stop offset="1" stop-color="#0f2533"/></linearGradient></defs>
+                  <g transform="translate(6 7)" fill="#7a5320" opacity=".2"><ellipse cx="34" cy="28" rx="24" ry="18"/><ellipse cx="92" cy="28" rx="24" ry="18"/></g>
+                  <path d="M12 22 2 8M118 22l10-14" stroke="#c94a2c" stroke-width="4" stroke-linecap="round"/>
+                  <ellipse cx="34" cy="28" rx="24" ry="18" fill="url(#g-lens)" stroke="#ef6b4a" stroke-width="4"/>
+                  <ellipse cx="96" cy="28" rx="24" ry="18" fill="url(#g-lens)" stroke="#ef6b4a" stroke-width="4"/>
+                  <path d="M56 24q9-7 18 0" fill="none" stroke="#ef6b4a" stroke-width="4" stroke-linecap="round"/>
+                  <path class="glint" d="M22 20l10-6M84 20l10-6" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+                </svg>
+              </span>
+              <span class="obj-label"><span class="obj-name">Les lunettes</span>Qualités</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
 
-<script src="js/app.js?v=3" defer></script>
+    <!-- La mer (en bas) : écume, eau claire puis profonde, reflets, récifs -->
+    <div class="sea" aria-hidden="true">
+      <svg class="reef" viewBox="0 0 1440 140" preserveAspectRatio="none">
+        <g fill="#06424a">
+          <ellipse cx="200" cy="125" rx="170" ry="42"/><ellipse cx="540" cy="138" rx="120" ry="30"/>
+          <ellipse cx="910" cy="112" rx="210" ry="46"/><ellipse cx="1260" cy="132" rx="160" ry="36"/>
+          <ellipse cx="700" cy="88" rx="44" ry="18"/><ellipse cx="1120" cy="70" rx="30" ry="14"/><ellipse cx="380" cy="80" rx="26" ry="12"/>
+        </g>
+      </svg>
+      <span class="ripples-water"></span>
+      <span class="glitter g1"></span>
+      <span class="glitter g2"></span>
+      <svg class="shore" viewBox="0 0 1440 120" preserveAspectRatio="none">
+        <defs>
+          <linearGradient id="g-sandfill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e4cba4" stop-opacity="0"/><stop offset=".3" stop-color="#e4cba4"/></linearGradient>
+          <linearGradient id="g-wet" x1="0" y1="0" x2="0" y2="1"><stop offset=".45" stop-color="#b99a6e" stop-opacity="0"/><stop offset="1" stop-color="#b99a6e" stop-opacity=".55"/></linearGradient>
+          <linearGradient id="g-shallow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3f3df" stop-opacity=".9"/><stop offset="1" stop-color="#e3f3df" stop-opacity="0"/></linearGradient>
+          <filter id="f-froth" x="-5%" y="-60%" width="110%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.035 0.25" numOctaves="3" seed="3" result="t"/><feDisplacementMap in="SourceGraphic" in2="t" scale="16" xChannelSelector="R" yChannelSelector="G"/><feGaussianBlur stdDeviation="1.4"/></filter>
+          <filter id="f-lace" x="-5%" y="-60%" width="110%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.05 0.35" numOctaves="2" seed="8" result="t"/><feColorMatrix in="t" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  3.2 0 0 0 -1.5" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/><feGaussianBlur stdDeviation="0.6"/></filter>
+        </defs>
+        <path d="M0 58C120 44 240 72 360 60S600 44 720 58 960 76 1080 62 1320 46 1440 56V0H0Z" fill="url(#g-sandfill)"/>
+        <path d="M0 58C120 44 240 72 360 60S600 44 720 58 960 76 1080 62 1320 46 1440 56V0H0Z" fill="url(#g-wet)"/>
+        <path d="M0 58C120 44 240 72 360 60S600 44 720 58 960 76 1080 62 1320 46 1440 56V120H0Z" fill="url(#g-shallow)"/>
+        <g class="foam f1" filter="url(#f-froth)"><path d="M0 58C120 44 240 72 360 60S600 44 720 58 960 76 1080 62 1320 46 1440 56" fill="none" stroke="#fff" stroke-width="11"/></g>
+        <path class="foam lace" d="M0 70C120 56 240 84 360 72S600 56 720 70 960 88 1080 74 1320 58 1440 68" fill="none" stroke="#fff" stroke-width="26" opacity=".75" filter="url(#f-lace)"/>
+        <path class="foam f2" d="M0 72C120 58 240 86 360 74S600 58 720 72 960 90 1080 76 1320 60 1440 70" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" opacity=".8"/>
+        <g class="foam f3" filter="url(#f-froth)"><path d="M0 98C160 88 320 106 480 96S800 86 960 98 1280 106 1440 94" fill="none" stroke="#fff" stroke-width="5" opacity=".55"/></g>
+      </svg>
+      <!-- bouée qui flotte -->
+      <svg class="float-ring" viewBox="-30 -30 60 60">
+        <circle cx="3" cy="4" r="20" fill="none" stroke="#06424a" stroke-width="10" opacity=".25"/>
+        <circle r="20" fill="none" stroke="#fff" stroke-width="10"/>
+        <circle r="20" fill="none" stroke="#ef4b4b" stroke-width="10" stroke-dasharray="15.7 15.7"/>
+      </svg>
+      <!-- petit bateau -->
+      <svg class="boat" viewBox="0 0 60 120">
+        <path d="M34 8C50 28 54 74 48 116H20C14 74 18 28 34 8Z" fill="#06424a" opacity=".25"/>
+        <path d="M30 4C46 24 50 70 44 112H16C10 70 14 24 30 4Z" fill="#fff"/>
+        <path d="M30 14C40 30 42 70 38 104H22C18 70 20 30 30 14Z" fill="#a8713f"/>
+        <rect x="27" y="30" width="6" height="56" rx="3" fill="#5b4636"/>
+        <path d="M30 34 52 70H30Z" fill="#ef6b4a" opacity=".9"/>
+      </svg>
+    </div>
+
+    <!-- Légende -->
+    <div class="legend" aria-live="polite">
+      <span class="legend-dot" aria-hidden="true"></span>
+      <span>Objet à découvrir · <strong><span id="found">0</span>/8</strong> explorés</span>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       LE CV
+       ✏️ Pour personnaliser le CV, modifiez simplement le texte des sections
+       ci-dessous. Chaque section correspond à un objet de la plage
+       (l'attribut id de la section = le href de l'objet).
+       ===================================================================== -->
+  <main id="cv" class="cv">
+    <div class="backdrop" id="backdrop" hidden></div>
+
+    <!-- ✏️ Parasol : À propos de moi -->
+    <section id="apropos" class="panel" aria-labelledby="t-apropos">
+      <div class="panel-inner">
+        <p class="eyebrow">À l'ombre du parasol…</p>
+        <h2 id="t-apropos" tabindex="-1">À propos de moi</h2>
+        <p class="lead">Titulaire d'un bac général (spécialités NSI et Mathématiques), je suis en <strong>BTS SIO option SISR</strong> (solutions d'infrastructure, systèmes et réseaux) en alternance depuis septembre 2026. Je m'intéresse à l'administration des systèmes et des réseaux, et j'apprends en entreprise à mettre en pratique ce que je vois en cours.</p>
+        <ul class="stats">
+          <li><span class="stat-value">BTS SIO</span><span class="stat-label">Option SISR</span></li>
+          <li><span class="stat-value">2 ans</span><span class="stat-label">chez Badges à gogo</span></li>
+          <li><span class="stat-value">NSI</span><span class="stat-label">et Maths au bac</span></li>
+          <li><span class="stat-value">3</span><span class="stat-label">langues</span></li>
+        </ul>
+        <h3 class="sub-title">Langues</h3>
+        <ul class="langs">
+          <li><span class="lang-name">Français</span><span class="lang-level">Langue maternelle</span><span class="bar" aria-hidden="true"><span style="width:100%"></span></span></li>
+          <li><span class="lang-name">Anglais</span><span class="lang-level">Niveau scolaire</span><span class="bar" aria-hidden="true"><span style="width:50%"></span></span></li>
+          <li><span class="lang-name">Espagnol</span><span class="lang-level">Niveau scolaire</span><span class="bar" aria-hidden="true"><span style="width:40%"></span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ✏️ Palmier : Expériences professionnelles -->
+    <section id="experiences" class="panel" aria-labelledby="t-experiences">
+      <div class="panel-inner">
+        <p class="eyebrow">Les racines du palmier…</p>
+        <h2 id="t-experiences" tabindex="-1">Expériences professionnelles</h2>
+        <ol class="timeline">
+          <li>
+            <article class="card">
+              <p class="card-meta"><time datetime="2026-09">Depuis septembre 2026</time> · Alternance</p>
+              <h3>Alternant — BTS SIO SISR</h3>
+              <p>Réalisation de tâches liées à l'infrastructure, aux systèmes et aux réseaux, en lien avec ma formation.</p>
+            </article>
+          </li>
+          <li>
+            <article class="card">
+              <p class="card-meta"><time datetime="2023">2023</time> – <time datetime="2025">2025</time> · Emploi</p>
+              <h3>Badges à gogo</h3>
+              <ul class="ticks">
+                <li>Réalisation de maquettes graphiques pour des badges personnalisés</li>
+                <li>Découpe et pressage des badges, du fichier client au produit fini</li>
+              </ul>
+            </article>
+          </li>
+          <li>
+            <article class="card">
+              <p class="card-meta">Stage de seconde</p>
+              <h3>Renault</h3>
+              <ul class="ticks">
+                <li>Découverte du monde de l'entreprise et de différents métiers</li>
+                <li>Formation à la sécurité au travail</li>
+              </ul>
+            </article>
+          </li>
+          <li>
+            <article class="card">
+              <p class="card-meta">Stage de 3<sup>e</sup></p>
+              <h3>Mairie de Saint-Christo-en-Jarez</h3>
+              <p>Découverte du fonctionnement d'une mairie et de ses différents services.</p>
+            </article>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ✏️ Ballon : Compétences techniques -->
+    <section id="competences" class="panel" aria-labelledby="t-competences">
+      <div class="panel-inner">
+        <p class="eyebrow">Dans le ballon…</p>
+        <h2 id="t-competences" tabindex="-1">Compétences techniques</h2>
+        <div class="grid-3">
+          <article class="card">
+            <h3>Systèmes et réseaux</h3>
+            <ul class="tags"><li>Windows</li><li>Linux</li><li>Réseaux TCP/IP</li><li>Protocole HTTP</li></ul>
+          </article>
+          <article class="card">
+            <h3>Développement web</h3>
+            <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Python</li></ul>
+          </article>
+          <article class="card">
+            <h3>Outils</h3>
+            <ul class="tags"><li>Git et GitHub</li><li>GitHub Pages</li><li>Markdown</li><li>VS Code</li></ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✏️ Crème solaire : Formations et diplômes -->
+    <section id="formation" class="panel" aria-labelledby="t-formation">
+      <div class="panel-inner">
+        <p class="eyebrow">Ma protection indice 50…</p>
+        <h2 id="t-formation" tabindex="-1">Formations et diplômes</h2>
+        <div class="grid-2">
+          <article class="card">
+            <p class="card-meta">Depuis septembre 2026 · En alternance</p>
+            <h3>BTS SIO, option SISR</h3>
+            <p>Services informatiques aux organisations : systèmes, réseaux, sécurité et support utilisateurs.</p>
+          </article>
+          <article class="card">
+            <p class="card-meta">Lycée</p>
+            <h3>Baccalauréat général</h3>
+            <p>Spécialités <strong>NSI</strong> (numérique et sciences informatiques) et <strong>Mathématiques</strong>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✏️ Serviette : Projets réalisés -->
+    <section id="projets" class="panel" aria-labelledby="t-projets">
+      <div class="panel-inner">
+        <p class="eyebrow">Étalés sur la serviette…</p>
+        <h2 id="t-projets" tabindex="-1">Projets réalisés</h2>
+        <div class="grid-3">
+          <article class="card">
+            <p class="card-meta">HTML · CSS · JavaScript</p>
+            <h3>Ce CV interactif</h3>
+            <p>Site statique responsive publié avec GitHub Pages, validé W3C et optimisé pour PageSpeed.</p>
+            <p><a href="https://github.com/lancelinperez/page_cv">Voir le code du CV sur GitHub</a></p>
+          </article>
+          <article class="card">
+            <p class="card-meta">BTS SIO · Présentation</p>
+            <h3>Le protocole HTTP</h3>
+            <p>Présentation de 5 minutes expliquant les échanges entre navigateur et serveur (requête, réponse), réalisée en Markdown avec Marp.</p>
+          </article>
+          <article class="card">
+            <p class="card-meta">Badges à gogo · Graphisme</p>
+            <h3>Maquettes de badges</h3>
+            <p>Conception de visuels de badges personnalisés à partir des demandes des clients, jusqu'à la fabrication.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✏️ Glacière : Centres d'intérêt -->
+    <section id="interets" class="panel" aria-labelledby="t-interets">
+      <div class="panel-inner">
+        <p class="eyebrow">Au frais dans la glacière…</p>
+        <h2 id="t-interets" tabindex="-1">Centres d'intérêt</h2>
+        <ul class="interests">
+          <li><strong>Informatique et réseaux</strong> Comprendre comment fonctionnent les ordinateurs, les serveurs et Internet.</li>
+          <li><strong>Graphisme</strong> Création visuelle, héritée de mon expérience chez Badges à gogo.</li>
+          <li><strong>Nouvelles technologies</strong> Tester de nouveaux outils et suivre l'actualité tech.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ✏️ Coquillage : Coordonnées et réseaux -->
+    <section id="contact" class="panel" aria-labelledby="t-contact">
+      <div class="panel-inner">
+        <p class="eyebrow">Écoutez le coquillage…</p>
+        <h2 id="t-contact" tabindex="-1">Coordonnées et réseaux</h2>
+        <div class="letter">
+          <p>Bonjour&nbsp;! Si mon profil vous intéresse pour une alternance ou un projet, retrouvez mes travaux et contactez-moi via mon profil GitHub.</p>
+          <p class="signature">— Lancelin</p>
+          <a class="btn btn-primary" href="https://github.com/lancelinperez">
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.5 15.6c.4 0 .5-.2.5-.4v-1.5c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.7-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.3 1.9.9 2.3.7.1-.5.3-.9.5-1.1-1.8-.2-3.6-.9-3.6-4 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.4 1.1.2 1.9.1 2.1.5.6.8 1.3.8 2.1 0 3.1-1.9 3.8-3.6 4 .3.3.6.8.6 1.5v2.2c0 .2.1.5.6.4A8 8 0 0 0 8 0Z"/></svg>
+            Voir mon profil GitHub
+          </a>
+          <p class="small-note">Pour protéger ma vie privée, je ne publie ni téléphone, ni adresse, ni e-mail personnel sur ce site.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✏️ Lunettes : Qualités personnelles -->
+    <section id="qualites" class="panel" aria-labelledby="t-qualites">
+      <div class="panel-inner">
+        <p class="eyebrow">Vu à travers les lunettes…</p>
+        <h2 id="t-qualites" tabindex="-1">Qualités personnelles</h2>
+        <ul class="qualities">
+          <li><strong>Rigueur</strong> Travail soigné, du fichier client au produit fini.</li>
+          <li><strong>Sens du service</strong> À l'écoute des besoins des clients et des utilisateurs.</li>
+          <li><strong>Esprit d'équipe</strong> À l'aise pour collaborer en entreprise comme en cours.</li>
+          <li><strong>Créativité</strong> Goût pour le graphisme et les solutions originales.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© <span id="annee">2026</span> Lancelin PEREZ — CV interactif</p>
+    <p><a href="#plage">Revenir à la plage</a></p>
+  </footer>
 </body>
 </html>
