@@ -52,45 +52,44 @@ Tout le texte est dans `index.html`, dans les balises `<section class="panel">` 
 
 ## Auto-évaluation
 
-Tests réalisés le 09/12/2026 sur https://lancelinperez.github.io/page_cv/ (site en ligne, version finale).
+J'ai testé la version finale de mon site en ligne (https://lancelinperez.github.io/page_cv/) le 09/12/2026 avec les trois outils demandés.
 
-| Outil | Résultat |
-|---|---|
-| W3C Validator (HTML) | **0 erreur, 0 avertissement** (3 avertissements corrigés : `--` dans des commentaires HTML) |
-| W3C Validator (CSS, CSS3 + SVG) | **Valide, 0 erreur** · 13 avertissements non bloquants : 12 « variables CSS non vérifiées statiquement » (normal avec les variables) et 1 sur `system-ui` (police système standard, signalée à tort) · 3 avertissements corrigés : préfixes `-webkit-` supprimés |
-| Outiref (titres) | **H1 unique**, hiérarchie **H1 → H2 → H3 sans saut** (8 sections en H2, détails en H3) · Title « bonne longueur » (578 px, non coupé par Google) · H1 raccourci à 6 mots descriptifs suite au conseil d'Outiref (5 à 7 mots) · Meta description allongée à 235 caractères (Outiref : « bonne taille, bravo ») · Seule remarque restante : le tiret bas de l'URL page_cv, nom imposé par le sujet |
-| PageSpeed mobile — Performance | **100 / 100** |
-| PageSpeed mobile — Accessibilité | **100 / 100** |
-| PageSpeed mobile — Bonnes pratiques | **100 / 100** |
-| PageSpeed mobile — SEO | **100 / 100** |
-| PageSpeed ordinateur | **100 / 100** dans les 4 catégories |
+### W3C
 
-Mesures PageSpeed mobile (Moto G Power émulé, 4G lente, Lighthouse 13.7) : FCP 0,9 s · LCP 0,9 s · TBT 0 ms · CLS 0 · Speed Index 1,0 s. Ordinateur : FCP 0,2 s · LCP 0,3 s · TBT 0 ms · CLS 0 · Speed Index 0,5 s. Aucun diagnostic restant (24 audits de performance réussis).
+- **HTML : 0 erreur, 0 avertissement.** Au début j'avais 3 avertissements à cause de commentaires HTML qui contenaient `--`. Je les ai simplifiés.
+- **CSS : valide, 0 erreur.** Le validateur affiche encore 13 avertissements, mais ce ne sont pas des erreurs. La plupart viennent des variables CSS, qu'il ne sait pas vérifier. J'ai quand même supprimé quelques préfixes `-webkit-` devenus inutiles.
 
-**Analyse :** les scores maximaux viennent de l'absence d'image bitmap (décor en SVG et filtres générés par le navigateur), d'aucune police web ni bibliothèque, d'un seul script en `defer`, et d'animations limitées à `transform`/`opacity` (CLS 0). Le seul diagnostic PageSpeed restant (« animation non composée » sur le crabe, sans effet sur le score) a été corrigé. Par rapport à la V2 (Speed Index 2,2 s), le Speed Index mobile passe à 1,0 s car il n'y a plus d'animation d'apparition du contenu.
+### Outiref
 
-### Améliorations entre la V1 et la version finale
+- **Un seul H1** et des titres bien rangés : H1 → H2 (une par partie du CV) → H3, sans sauter de niveau.
+- Mon H1 était trop long. Je l'ai remplacé par mon nom et ma formation : « Lancelin PEREZ · Étudiant BTS SIO SISR ».
+- Il m'a aussi conseillé une description plus longue : je l'ai passée à 235 caractères (Outiref met maintenant « Bravo »).
+### PageSpeed (mobile)
 
-**V1 → V2 (mini-jeu « Opération Dossier Secret », publiée le 18/11/2026)**
+| Performance | Accessibilité | Bonnes pratiques | SEO |
+|---|---|---|---|
+| 100 | 100 | 100 | 100 |
 
-- Suppression des données personnelles (e-mail, téléphone, adresse) : contact par GitHub uniquement.
-- Suppression d'une image manquante (`img/bain.jpg`) qui provoquait une erreur 404.
-- Correction d'une erreur W3C : un titre `<h3>` était placé dans `<address>`.
-- Correction de la hiérarchie des titres : faux titres H4/H5 remplacés par des paragraphes, `<h6>` du pied de page retiré.
-- Correction d'un défaut de contraste : le texte du CV était vert clair sur fond crème.
-- Ajout d'une navigation (`<nav>`) et d'un lien d'évitement.
-- CSS réécrit « mobile d'abord », sans code mort, avec des tailles de texte ≥ 16 px.
-- Design terminal néon et mini-jeu en 5 épreuves ; suppression de la propriété CSS non standard `font-smooth` signalée par le W3C.
-- Résultats V2 : W3C HTML 0 erreur, PageSpeed mobile 100/100 dans les 4 catégories.
+J'ai aussi testé en mode ordinateur : 100 partout également.
 
-**V2 → version finale (plage interactive)**
+Je pense avoir ces scores parce que mon site n'a aucune photo (tout le décor est dessiné en SVG), aucune police à télécharger, aucune bibliothèque, et un seul script chargé avec `defer`. PageSpeed m'avait signalé une animation « non composée » (le crabe qui se déplace) : je l'ai corrigée en utilisant `transform` à la place de `left`.
 
-- Abandon du mini-jeu : le CV s'explore librement et reste lisible en un clic (« Voir tout le CV »), plus rapide à parcourir pour un recruteur.
-- Nouveau concept : plage tropicale vue de dessus (forêt, sable, écume, mer), 8 objets illustrés en SVG, chacun lié à une section du CV.
-- Textures naturelles générées par des filtres SVG (aucune image à télécharger).
-- Ajout des sections Centres d'intérêt et Qualités ; Langues dans une fenêtre dédiée (la serviette).
-- Fenêtres accessibles (`role="dialog"`, Échap, focus gardé puis rendu à l'objet).
-- Validation W3C : suppression des `--` dans les commentaires HTML et des préfixes CSS `-webkit-` inutiles.
-- Numéro de version sur le CSS et le JS pour éviter l'affichage de l'ancienne version en cache.
-- Après publication (conseils Outiref et PageSpeed) : H1 plus descriptif (« Bienvenue sur mon CV ! » devient un titre visuel), meta description allongée, présentation raccourcie à 2 lignes, objets replacés pour que l'ordre visuel suive l'ordre de navigation au clavier (Tab), animation du crabe passée en `transform`.
-- Contenu recentré selon la consigne « 3 à 4 expériences/projets maximum » : 3 expériences conservées (alternance, Renault, mairie), retrait de Badges à gogo et des projets.
+### Ce que j'ai amélioré entre la V1 et la version finale
+
+**De la V1 à la V2 (mini-jeu, novembre 2026)**
+
+- J'ai enlevé mes données personnelles (e-mail, téléphone, adresse) : on me contacte seulement par GitHub.
+- J'ai supprimé une image qui n'existait pas (`img/bain.jpg`) et qui faisait une erreur 404.
+- J'ai corrigé une erreur W3C : j'avais mis un `<h3>` dans une balise `<address>`.
+- J'ai remis mes titres dans le bon ordre (j'avais des faux H4/H5 et un `<h6>` dans le pied de page).
+- J'ai corrigé un problème de contraste : mon texte était vert clair sur fond crème, on le lisait mal.
+- J'ai ajouté un menu (`<nav>`) et un lien pour aller directement au contenu.
+- J'ai refait mon CSS en commençant par le mobile, avec des textes d'au moins 16 px.
+
+**De la V2 à la version finale (la plage)**
+
+- J'ai remplacé le mini-jeu par une plage vue de dessus : on clique sur les objets (parasol, palmier, ballon…) pour ouvrir chaque partie du CV. Il y a aussi un bouton « Voir tout le CV » pour lire tout d'un coup.
+- Les fenêtres s'utilisent aussi au clavier (Tab, Échap) et j'ai placé les objets pour que l'ordre à l'écran soit le même que l'ordre de la touche Tab.
+- J'ai raccourci ma présentation à 2 lignes et gardé 3 expériences, parce que le sujet en demande 3 à 4 maximum.
+- J'ai ajouté un numéro de version sur mon CSS et mon JS pour que les navigateurs ne gardent pas l'ancienne version en mémoire.
+- J'ai relancé W3C, Outiref et PageSpeed après la mise en ligne et corrigé ce qu'ils signalaient (voir plus haut).
